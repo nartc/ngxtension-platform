@@ -12,9 +12,11 @@ triggers:
 workflows:
   main:
     runs-on: linux-large-js
-    # Your GitHub Actions CI distributed tasks to 8 agents: these workers do the same.
+    # Distribution is off: Nx Cloud CI workers need a newer Nx than this repo's 20.1.4
+    # (runDiscreteTasks and the current distributed execution APIs). After updating Nx,
+    # set this back to `workers: 8` to match the 8 agents GitHub Actions CI used.
     # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
-    workers: 8
+    workers: false
     env:
       NODE_VERSION: '20'
       NX_VERBOSE_LOGGING: 'true'
