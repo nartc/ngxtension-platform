@@ -100,5 +100,6 @@
 		},
 		"releaseTagPattern": "{version}"
 	},
-	"nxCloudId": "691362287ee27f635d6a2523"
+	"nxCloudId": "6b112a3fd1dd68ca07d8a2d5",
+	"nxCloudUrl": "https://staging.nx.app"
 }
