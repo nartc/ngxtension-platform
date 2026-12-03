@@ -1,12 +1,15 @@
 name: Astro Docs Site
 
-on:
-  push:
-    branches: [main]
-    paths:
-      - 'docs/**'
-      - '.github/workflows/astro.yml'
-  workflow_dispatch:
+# Nx Cloud CI now runs CI for this repository, so this workflow no longer runs on its own.
+# To run it again on every change, restore the triggers below and remove `on: workflow_dispatch`.
+# on:
+#   push:
+#     branches: [main]
+#     paths:
+#       - 'docs/**'
+#       - '.github/workflows/astro.yml'
+#   workflow_dispatch:
+on: workflow_dispatch
 
 jobs:
   build-docs:
