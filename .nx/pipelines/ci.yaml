@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Built from what your GitHub Actions CI runs (.github/workflows/ci.yml).
+# Review the steps before merging.
+triggers:
+  pull-requests:
+    event: PR
+    branches: ['main']
+  pushes:
+    event: PUSH
+    branches: ['main']
+
+workflows:
+  main:
+    runs-on: linux-large-js
+    # Distribution is off: Nx Cloud CI workers need a newer Nx than this repo's 20.1.4
+    # (runDiscreteTasks and the current distributed execution APIs). After updating Nx,
+    # set this back to `workers: 8` to match the 8 agents GitHub Actions CI used.
+    # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
+    workers: false
+    env:
+      NODE_VERSION: '20'
+      NX_VERBOSE_LOGGING: 'true'
+    steps:
+      # From .github/workflows/ci.yml (job main)
+      - name: 'Check formatting'
+        script: |
+          pnpm exec nx format:check
+      # From .github/workflows/ci.yml (job main)
+      - name: 'Run affected lint'
+        script: |
+          pnpm exec nx affected -t lint
+      # From .github/workflows/ci.yml (job main)
+      - name: 'Run affected test'
+        script: |
+          pnpm exec nx affected -t test --exclude=local-plugin
+      # From .github/workflows/ci.yml (job main)
+      - name: 'Run affected build'
+        script: |
+          pnpm exec nx affected -t build --exclude=docs
